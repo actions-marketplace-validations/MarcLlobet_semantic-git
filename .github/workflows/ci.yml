@@ -18,7 +18,7 @@ jobs:
     name: Lint (shellcheck + shfmt)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - run: shellcheck bin/* lib/*.sh install.sh scripts/*.sh
       - name: shfmt
         run: |
@@ -30,7 +30,7 @@ jobs:
     name: Test (unit + integration)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-tags: true
       - uses: actions/setup-node@v7
@@ -44,7 +44,7 @@ jobs:
     name: Docs (internal links)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Check internal links and anchors (offline, so never flaky)
         uses: lycheeverse/lychee-action@v2
         with:
@@ -55,7 +55,7 @@ jobs:
     name: Release tools (end to end)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -79,8 +79,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PR: ${{ github.event.pull_request.number }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: base
